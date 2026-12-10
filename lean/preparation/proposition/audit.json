@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower bound excludes zero and one, and the parity condition includes the least allowed base m = 2.",
+      "clause": "even-base",
+      "conclusion": "Each even base in the stated range has its own least admissible odd exponent, given by m + 1.",
+      "definitions": "Even m expresses divisibility by two for the base. Natural bases at least two have the usual integer parity.",
+      "dependencies": "The ambient range m at least two is stated in the Section 5 setup and in Discussion 5.11(1). The even-base restriction occurs in Question 5.12.",
+      "hypotheses": "Both the lower bound 2 ≤ m and the evenness condition are hypotheses of the implication for each base.",
+      "nonvacuity": "The base m = 2 meets both hypotheses, and Discussion 5.11(1) supplies an attaining diagram for every allowed m.",
+      "quantifiers": "The opening universal quantifier ranges over every natural base m. The paper's integer lower bound identifies the same bases.",
+      "scope_and_credit": "This is the whole even-base range of Dietz, Flowers and Lockard's Question 5.12, including composite even bases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent zero is allowed here and gives a part of size one. A zero-length row occupies no cells and supplies no part.",
+      "clause": "m-ary-parts",
+      "conclusion": "For every part, the row-length equality expresses that the part is a nonnegative integral power of the fixed base.",
+      "definitions": "Each positive row length of the Young diagram is one part. The equality with m raised to a natural exponent encodes the paper's m-ary condition.",
+      "dependencies": "Definition 1.1(2) uses powers of m and includes multiplicity at index zero. The Lean definition uses YoungDiagram.rowLen and natural exponentiation.",
+      "hypotheses": "The row-length test isolates actual parts of the partition. The target fixes the base with 2 ≤ m.",
+      "nonvacuity": "The one-cell diagram has one part of length m to the zeroth power. The attaining diagram has positive size m to the power m + 1.",
+      "quantifiers": "The condition ranges over every row index with positive length, and the natural exponent may depend on that row.",
+      "scope_and_credit": "This is Definition 1.1(2) of the journal article, where Dietz, Flowers and Lockard cite Flowers and Lockard's earlier work.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length-one parts in either orientation are allowed. Only positive lengths occur as parts in the corresponding orientation.",
+      "clause": "cmp",
+      "conclusion": "The two conjuncts ensure that every positive row length and every positive column length is a power of m.",
+      "definitions": "CMP means that the partition and its conjugate are both m-ary. Diagram transpose implements reflection over the main diagonal.",
+      "dependencies": "Definition 1.1(1) identifies the conjugate with diagonal reflection, and Definition 1.1(3) imposes the paired m-ary conditions.",
+      "hypotheses": "Both uses of IsMAry refer to the same base m, as required for conjugate m-ary partitions in Definition 1.1(3).",
+      "nonvacuity": "The self-conjugate partition in Discussion 5.11(1) has both m-ary properties and has positive area for each permitted base.",
+      "quantifiers": "The conjunction applies to the same diagram and its transpose, with the row-wise power condition on each.",
+      "scope_and_credit": "This uses the single-base CMP of Definition 1.1(3), with the paper's separate Definition 1.2 covering general pairs of bases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Transpose equality allows symmetric diagrams of any shape. Every candidate in the target has positive area because 2 ≤ m.",
+      "clause": "self-conjugacy",
+      "conclusion": "The conjugate partition is identical to the original partition, expressed by equality of the entire diagrams.",
+      "definitions": "A Young diagram is the Ferrers diagram of the partition, and equality with its transpose expresses invariance under diagonal reflection.",
+      "dependencies": "Definition 1.1(1) defines conjugation by reflection. Section 5 explicitly restricts the partitions under study to self-conjugates.",
+      "hypotheses": "The candidate diagram has area m raised to the specified odd exponent and satisfies the CMP condition at that base.",
+      "nonvacuity": "Discussion 5.11(1) explicitly supplies a self-conjugate CMP, including at m = 2, where its area is eight.",
+      "quantifiers": "The equality is required of the same existential diagram whose area and CMP property occur in the admissibility condition.",
+      "scope_and_credit": "The self-conjugate CMP condition is part of Question 5.12 in Dietz, Flowers and Lockard's paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Odd e excludes exponent zero and includes exponent one as a candidate. The natural domain makes every odd exponent positive.",
+      "clause": "odd-exponent",
+      "conclusion": "An odd power m raised to e is eligible exactly when its exponent is odd and it admits a self-conjugate CMP.",
+      "definitions": "Odd e is parity of the exponent. The diagram cardinality is the partitioned integer m raised to that exponent.",
+      "dependencies": "The paragraph before Question 5.12 explicitly uses m + 1 as an exponent threshold for odd powers. Lean uses Odd on ℕ and YoungDiagram.card.",
+      "hypotheses": "The set demands an odd exponent and an equal-area Young diagram satisfying CMP and transpose equality.",
+      "nonvacuity": "Every permitted m is even, so the exponent m + 1 is odd and Discussion 5.11(1) provides a diagram with that cardinality.",
+      "quantifiers": "For each permitted base, admissibility ranges over natural exponents e and existentially quantifies the area-matching diagram.",
+      "scope_and_credit": "Question 5.12 uses odd exponents for even bases. Question 5.14 separately studies odd bases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the least permitted base m = 2, the construction attains exponent three and partitions eight.",
+      "clause": "attainment",
+      "conclusion": "There is a self-conjugate CMP of m to the power m + 1, so the proposed least exponent belongs to the admissible set.",
+      "definitions": "Membership in the displayed set entails oddness, the required cardinality, the two m-ary properties, and transpose equality.",
+      "dependencies": "Section 5 credits Flowers and Lockard's Lemma 4.2 for the diagram. IsLeast packages the diagram's existence through set membership.",
+      "hypotheses": "Even m ensures that m + 1 is odd and the construction of Discussion 5.11(1) applies at all integer m at least two.",
+      "nonvacuity": "Discussion 5.11(1) gives the witness family for every allowed m. In particular the admissible set contains m + 1.",
+      "quantifiers": "For each allowed even m, the membership part of IsLeast requires an existential Young diagram at the fixed exponent m + 1.",
+      "scope_and_credit": "The construction is credited to Flowers and Lockard in Section 5. Dietz, Flowers and Lockard restate it in Discussion 5.11(1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound allows equality at the attained exponent and covers all smaller positive odd exponents, including exponent one.",
+      "clause": "lower-bound",
+      "conclusion": "Every admissible odd exponent is at least m + 1. Together with attainment this gives the smallest admissible power by size.",
+      "definitions": "IsLeast includes the natural-order inequality m + 1 ≤ e for each set member. Powers of a fixed base m at least two strictly increase.",
+      "dependencies": "Question 5.12 asks for minimality and the preceding paragraph supplies the attaining family. Strict monotonicity makes exponent order equivalent to power order.",
+      "hypotheses": "The base is even and at least two, and a candidate e must be odd and have a self-conjugate CMP of area m to the power e.",
+      "nonvacuity": "The set being bounded below contains m + 1 by the attaining family, so the inequality concerns a nonempty family for every base.",
+      "quantifiers": "The lower-bound component ranges over every natural e in the admissible set, equivalently every odd e admitting a witness.",
+      "scope_and_credit": "Minimality is the open part of the journal's Question 5.12. The pinned TrureTuring result establishes the bound for the full stated range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8e87cfd0f3c8d128263ee3ccb296db1f25373b167be6b0ca328a3a3655546637",
+  "repository": "lean4human/L4H-20261210-050853-8297-DietzFlowersLockardSmallestOddPowerCMP",
+  "reviewer_operation": "site-review-ahnbJVd4TE59fEf3EBhjSsUsHdzTVqlgaM2qg4Dv6bQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 5.12, read with Definition 1.1 and the paragraph following Discussion 5.11, asks for the minimum odd power at every even base at least two. The frozen statement quantifies over exactly those bases and uses exactly the source's part, conjugation, and self-conjugacy conditions. The set in IsLeast describes the admissible exponents, and its membership and lower-bound obligations give the attained minimum. Strict increase of m to the power e at a fixed such m translates this to the smallest power by size. The paper supplies attainment and a family above the threshold. Its question asks whether the threshold is minimal.",
+  "source_digest": "fa6c1fd846223c19bd31dfddbe319bc7ae7357ecc3bc11a36de06c387a174407",
+  "target_id": "proposition"
+}

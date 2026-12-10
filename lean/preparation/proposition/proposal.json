@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every even integer $m\\ge 2$",
+      "id": "even-base",
+      "lean_fragment": "∀ m : ℕ, 2 ≤ m → Even m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An $m$-ary partition has every part equal to $m^j$ for some nonnegative integer $j$.",
+      "id": "m-ary-parts",
+      "lean_fragment": "∀ row : ℕ, 0 < diagram.rowLen row → ∃ exponent : ℕ, diagram.rowLen row = m ^ exponent",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A conjugate $m$-ary partition (CMP) is a partition for which both the partition and its conjugate are $m$-ary.",
+      "id": "cmp",
+      "lean_fragment": "DFL512.IsMAry m diagram ∧ DFL512.IsMAry m diagram.transpose",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is self-conjugate if its Ferrers diagram equals its transpose.",
+      "id": "self-conjugacy",
+      "lean_fragment": "diagram.transpose = diagram",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An odd power $m^e$ has a positive odd exponent $e$.",
+      "id": "odd-exponent",
+      "lean_fragment": "e : ℕ | Odd e ∧ ∃ diagram : YoungDiagram,\n      diagram.card = m ^ e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is $m^{m+1}$ the least odd power of $m$ admitting a self-conjugate CMP? In terms of exponents, the claim is that $m+1$ is attained",
+      "id": "attainment",
+      "lean_fragment": "IsLeast {e : ℕ | Odd e ∧ ∃ diagram : YoungDiagram,\n      diagram.card = m ^ e ∧ DFL512.IsCMP m diagram ∧ diagram.transpose = diagram} (m + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every odd exponent $e$ for which $m^e$ admits such a partition satisfies $e\\ge m+1$.",
+      "id": "lower-bound",
+      "lean_fragment": "IsLeast {e : ℕ | Odd e ∧ ∃ diagram : YoungDiagram,\n      diagram.card = m ^ e ∧ DFL512.IsCMP m diagram ∧ diagram.transpose = diagram} (m + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2f444032a38dbda7c055cb76088178772fdf04ea",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the claimed minimum as membership at $m+1$ and a lower bound for every admissible odd exponent. It represents the partition by a Young diagram whose cardinality is the integer being partitioned.",
+      "credit": "Geoffrey D. Dietz, Timothy B. Flowers, and Shannon R. Lockard pose Question 5.12. Section 5 credits Flowers and Lockard's Lemma 4.2 for the attaining construction. TrureTuring contributors supply the later complete Lean proof at the pinned revision.",
+      "motivation": "Discussion 5.11 gives self-conjugate conjugate m-ary partitions at every odd exponent from $m+1$ onward for even $m$. Determining the first admissible odd exponent completes the threshold in Question 5.12.",
+      "statement": "For every even integer $m\\ge 2$, is $m^{m+1}$ the least odd power of $m$ admitting a self-conjugate CMP? In terms of exponents, the claim is that $m+1$ is attained and that every odd exponent $e$ for which $m^e$ admits such a partition satisfies $e\\ge m+1$.",
+      "title": "Least odd power of an even base with a self-conjugate CMP (Dietz–Flowers–Lockard Question 5.12)"
+    },
+    "zh": {
+      "contribution": "冻结命题同时要求在指数 $m+1$ 处存在分拆，并要求每个可行奇指数都至少为 $m+1$。Lean 以 Young 图表示分拆，以格子数表示被分拆的整数。",
+      "credit": "Geoffrey D. Dietz、Timothy B. Flowers 与 Shannon R. Lockard 提出问题 5.12。论文第 5 节将达到该指数的构造归于 Flowers 与 Lockard 的引理 4.2。TrureTuring 贡献者随后在固定提交中给出完整 Lean 证明。",
+      "motivation": "讨论 5.11 对偶数底数 $m$ 构造了从 $m+1$ 起每个奇指数的自共轭 CMP。确定首个可行奇指数，就能回答问题 5.12 所问的阈值。",
+      "statement": "设 $m\\ge 2$ 为任意偶整数。在存在自共轭 CMP 的奇次幂 $m^e$ 中，$m^{m+1}$ 是否最小？具体而言，$m^{m+1}$ 存在这样的分拆，且每个使 $m^e$ 存在这样分拆的奇指数 $e$ 都满足 $e\\ge m+1$。",
+      "title": "偶数底数下具有自共轭 CMP 的最小奇次幂（Dietz–Flowers–Lockard 问题 5.12）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-050853-8297-DietzFlowersLockardSmallestOddPowerCMP",
+  "review_scope": {
+    "boundary_cases": "Base two is in scope. Exponent zero is excluded from the search for odd powers, and is allowed for individual parts. Positive cardinality excludes the empty diagram.",
+    "correspondence": {
+      "conclusion": "The set of admissible odd exponents contains m + 1, and every element of that set is at least m + 1.",
+      "correspondence": "The Lean IsLeast proposition packages attainment and the universal lower bound. At each fixed base m at least two, exponent order agrees with power order, so the minimum has the meaning of Question 5.12.",
+      "definitions": "Definition 1.1(1)–(3) supplies conjugation, the m-ary part condition, and the CMP predicate. A Young diagram models the Ferrers diagram with cardinality equal to the sum of its positive row lengths.",
+      "hypotheses": "The base is an even integer at least two, as in the Section 5 setting and Question 5.12. An admissible exponent is a positive odd integer with a self-conjugate CMP of the corresponding size.",
+      "reviewer": "site-review-ahnbJVd4TE59fEf3EBhjSsUsHdzTVqlgaM2qg4Dv6bQ",
+      "scope": "The positive proposition answers Question 5.12 for all even bases in the journal setting. Questions 5.13 and 5.14 address their own non-square and odd-base conditions, respectively.",
+      "source_statement": "Question 5.12 on printed page 404 of the journal article asks whether m to the power m + 1 is the smallest odd power with a self-conjugate CMP when m is even."
+    },
+    "dependencies": "The frozen target imports Mathlib for YoungDiagram, transpose, cardinality, parity, and order. Its two local predicates implement Definition 1.1 and its target depends on those predicates.",
+    "domains": "Base m, exponent e, row index and part exponent are natural numbers. The bound on m and oddness of e recover the positive integer domains needed in the question.",
+    "nonvacuity": "Discussion 5.11(1) gives an attaining partition with area m to the power m + 1 for every permitted base, including the binary example of area eight.",
+    "preparer": "site-publication-2f444032a38dbda7c055cb76088178772fdf04ea",
+    "reviewer": "site-review-ahnbJVd4TE59fEf3EBhjSsUsHdzTVqlgaM2qg4Dv6bQ",
+    "source_sha256": "fa6c1fd846223c19bd31dfddbe319bc7ae7357ecc3bc11a36de06c387a174407",
+    "target_digest": "d436eede76980092267f4963e8fa9a3155357a8988d4cb1bddaf0986a9821164"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Geoffrey D. Dietz",
+      "Timothy B. Flowers",
+      "Shannon R. Lockard"
+    ],
+    "locator": "§5, Question 5.12, printed p. 404 (publisher PDF p. 20). Definition 1.1 on printed p. 386 (PDF p. 2) defines a CMP. Discussion 5.11(1) on p. 404 gives an attaining construction.",
+    "path": "README.md",
+    "prior_credit": "Flowers and Lockard give the attaining construction in Lemma 4.2, restated by Dietz, Flowers and Lockard in Discussion 5.11(1). The pinned TrureTuring result proves attainment and the lower bound for every even base at least two.",
+    "revision": "2f444032a38dbda7c055cb76088178772fdf04ea",
+    "sha256": "fa6c1fd846223c19bd31dfddbe319bc7ae7357ecc3bc11a36de06c387a174407"
+  },
+  "source_digest": "fa6c1fd846223c19bd31dfddbe319bc7ae7357ecc3bc11a36de06c387a174407",
+  "sources": {
+    "README.md": {
+      "sha256": "fa6c1fd846223c19bd31dfddbe319bc7ae7357ecc3bc11a36de06c387a174407"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Each positive row length is a natural power of the base. -/\ndef DFL512.IsMAry (m : ℕ) (diagram : YoungDiagram) : Prop :=\n  ∀ row : ℕ, 0 < diagram.rowLen row → ∃ exponent : ℕ, diagram.rowLen row = m ^ exponent\n\n/-- Both the partition and its conjugate are m-ary. -/\ndef DFL512.IsCMP (m : ℕ) (diagram : YoungDiagram) : Prop :=\n  DFL512.IsMAry m diagram ∧ DFL512.IsMAry m diagram.transpose\n\n/-- Dietz, Flowers and Lockard, Question 5.12, p. 404. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 2 ≤ m → Even m →\n    IsLeast {e : ℕ | Odd e ∧ ∃ diagram : YoungDiagram,\n      diagram.card = m ^ e ∧ DFL512.IsCMP m diagram ∧ diagram.transpose = diagram} (m + 1)\n",
+    "state": "preparing",
+    "target_digest": "d436eede76980092267f4963e8fa9a3155357a8988d4cb1bddaf0986a9821164"
+  },
+  "target_id": "proposition"
+}
