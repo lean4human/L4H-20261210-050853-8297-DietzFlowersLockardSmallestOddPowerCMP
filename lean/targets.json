@@ -24,6 +24,30 @@
           "value": "确定具有自共轭 CMP 的第一个奇次幂，为讨论 5.11 中构造的奇指数族给出相应的下界。"
         }
       },
+      "review": {
+        "boundary_cases": "Base two is in scope. Exponent zero is excluded from the search for odd powers, and is allowed for individual parts. Positive cardinality excludes the empty diagram.",
+        "correspondence": {
+          "conclusion": "The set of admissible odd exponents contains m + 1, and every element of that set is at least m + 1.",
+          "correspondence": "The Lean IsLeast proposition packages attainment and the universal lower bound. At each fixed base m at least two, exponent order agrees with power order, so the minimum has the meaning of Question 5.12.",
+          "definitions": "Definition 1.1(1)–(3) supplies conjugation, the m-ary part condition, and the CMP predicate. A Young diagram models the Ferrers diagram with cardinality equal to the sum of its positive row lengths.",
+          "hypotheses": "The base is an even integer at least two, as in the Section 5 setting and Question 5.12. An admissible exponent is a positive odd integer with a self-conjugate CMP of the corresponding size.",
+          "reviewer": "site-review-ahnbJVd4TE59fEf3EBhjSsUsHdzTVqlgaM2qg4Dv6bQ",
+          "scope": "The positive proposition answers Question 5.12 for all even bases in the journal setting. Questions 5.13 and 5.14 address their own non-square and odd-base conditions, respectively.",
+          "source_statement": "Question 5.12 on printed page 404 of the journal article asks whether m to the power m + 1 is the smallest odd power with a self-conjugate CMP when m is even."
+        },
+        "dependencies": "The frozen target imports Mathlib for YoungDiagram, transpose, cardinality, parity, and order. Its two local predicates implement Definition 1.1 and its target depends on those predicates.",
+        "domains": "Base m, exponent e, row index and part exponent are natural numbers. The bound on m and oddness of e recover the positive integer domains needed in the question.",
+        "evidence": {
+          "audit_sha256": "2d2f4352c2f1ee94ad28184df2520f95fdc3467271fcf0160b7cabf6df007c69",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8e87cfd0f3c8d128263ee3ccb296db1f25373b167be6b0ca328a3a3655546637"
+        },
+        "nonvacuity": "Discussion 5.11(1) gives an attaining partition with area m to the power m + 1 for every permitted base, including the binary example of area eight.",
+        "preparer": "site-publication-2f444032a38dbda7c055cb76088178772fdf04ea",
+        "reviewer": "site-review-ahnbJVd4TE59fEf3EBhjSsUsHdzTVqlgaM2qg4Dv6bQ",
+        "source_sha256": "fa6c1fd846223c19bd31dfddbe319bc7ae7357ecc3bc11a36de06c387a174407",
+        "target_digest": "d436eede76980092267f4963e8fa9a3155357a8988d4cb1bddaf0986a9821164"
+      },
       "source": {
         "authors": [
           "Geoffrey D. Dietz",
@@ -36,7 +60,7 @@
         "revision": "2f444032a38dbda7c055cb76088178772fdf04ea",
         "sha256": "fa6c1fd846223c19bd31dfddbe319bc7ae7357ecc3bc11a36de06c387a174407"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d436eede76980092267f4963e8fa9a3155357a8988d4cb1bddaf0986a9821164"
     }
   }
