@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-050853-8297-DietzFlowersLockardSmallestOddPowerCMP",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every even integer $m\\ge 2$, is $m^{m+1}$ the least odd power of $m$ admitting a self-conjugate CMP? In terms of exponents, the claim is that $m+1$ is attained and that every odd exponent $e$ for which $m^e$ admits such a partition satisfies $e\\ge m+1$.",
+          "title": "Least odd power of an even base with a self-conjugate CMP (Dietz–Flowers–Lockard Question 5.12)",
+          "value": "Determining the first odd power that admits a self-conjugate CMP supplies the lower bound for the odd-exponent family constructed in Discussion 5.11."
+        },
+        "zh": {
+          "statement": "设 $m\\ge 2$ 为任意偶整数。在存在自共轭 CMP 的奇次幂 $m^e$ 中，$m^{m+1}$ 是否最小？具体而言，$m^{m+1}$ 存在这样的分拆，且每个使 $m^e$ 存在这样分拆的奇指数 $e$ 都满足 $e\\ge m+1$。",
+          "title": "偶数底数下具有自共轭 CMP 的最小奇次幂（Dietz–Flowers–Lockard 问题 5.12）",
+          "value": "确定具有自共轭 CMP 的第一个奇次幂，为讨论 5.11 中构造的奇指数族给出相应的下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Geoffrey D. Dietz",
+          "Timothy B. Flowers",
+          "Shannon R. Lockard"
+        ],
+        "locator": "§5, Question 5.12, printed p. 404 (publisher PDF p. 20). Definition 1.1 on printed p. 386 (PDF p. 2) defines a CMP. Discussion 5.11(1) on p. 404 gives an attaining construction.",
+        "path": "README.md",
+        "prior_credit": "Flowers and Lockard give the attaining construction in Lemma 4.2, restated by Dietz, Flowers and Lockard in Discussion 5.11(1). The pinned TrureTuring result proves attainment and the lower bound for every even base at least two.",
+        "revision": "2f444032a38dbda7c055cb76088178772fdf04ea",
+        "sha256": "fa6c1fd846223c19bd31dfddbe319bc7ae7357ecc3bc11a36de06c387a174407"
+      },
+      "state": "preparing",
+      "target_digest": "d436eede76980092267f4963e8fa9a3155357a8988d4cb1bddaf0986a9821164"
+    }
+  }
 }
